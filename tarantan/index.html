@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarantán: sorteos para fiestas y eventos</title>
+<meta name="description" content="El sorteo de tu fiesta en la pantalla grande. Lo manejás desde el celular. Gratis hasta 30 participantes.">
+<link rel="canonical" href="https://iavellaneda.com.ar/tarantan/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tarantán: sorteos para fiestas y eventos">
+<meta property="og:description" content="El sorteo de tu fiesta en la pantalla grande. Lo manejás desde el celular.">
+<meta property="og:url" content="https://iavellaneda.com.ar/tarantan/">
+<meta property="og:image" content="https://iavellaneda.com.ar/tarantan/img/compartir.jpg">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#0b1446">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="../letras/Shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Página de Tarantán (iavellaneda.com.ar/tarantan/); la portada de la empresa es ../index.html. Las imágenes salen de marca/ con:  python sitio/armar-imagenes.py
+     Cuando Tarantán esté en producción en Google Play: cambiar los dos párrafos class="play" por
+     <p class="play"><a class="boton" href="https://play.google.com/store/apps/details?id=ar.com.iavellaneda.sorteo">Descargar en Google Play</a></p> -->
+<style>
+@font-face { font-family: Shrikhand; src: url(../letras/Shrikhand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 400; src: url(../letras/Barlow-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(../letras/Barlow-SemiBold.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url(../letras/BarlowCondensed-Bold.woff2) format("woff2"); font-display: swap; }
+:root { color-scheme: light; --tinta: #0b1446; --rojo: #d8202f; --luz: #fff7e6; --dorado: #ffc93d; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--tinta); color: var(--tinta); font: 400 18px/1.55 Barlow, "Segoe UI", sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ol, dl, dd, figure { margin: 0; }
+h1, h2 { font-family: Shrikhand, Georgia, serif; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5vw, 60px); }
+h2 { font-size: clamp(30px, 3.6vw, 46px); }
+h3 { font: 700 26px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; }
+.banda { padding: clamp(48px, 7vw, 104px) max(5vw, 20px); }
+.banda > div { max-width: 1240px; margin: auto; }
+
+.salon { background: #0e0824; }
+.salon img { width: 100%; max-height: 78vh; object-fit: cover; object-position: 50% 22%; }
+.entrada { background: var(--luz); padding-block: clamp(32px, 4vw, 60px); }
+.entrada > div { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px clamp(24px, 5vw, 80px); align-items: end; }
+.play { font-weight: 600; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 20px; }
+.boton { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; background: var(--rojo); color: #fff; font-weight: 600; text-decoration: none; border-radius: 4px; }
+.boton:hover { background: #b51925; }
+
+.escenarios { color: var(--luz); }
+.tele { margin-top: 32px; padding: 12px 12px 20px; background: #05070f; border-radius: 10px; box-shadow: inset 0 0 0 2px #2b3563; }
+.tele img { width: 100%; aspect-ratio: 16/9; background: #111; }
+.pie-tele { width: 34%; height: 14px; margin: 0 auto; background: #05070f; clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+.botonera { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 28px; }
+.botonera button { min-height: 56px; padding: 8px 10px; border: 2px solid #4a5691; border-radius: 4px; background: none; color: inherit; font: 700 21px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; cursor: pointer; }
+.botonera button:hover { border-color: var(--luz); }
+.botonera [aria-pressed=true] { background: var(--dorado); border-color: var(--dorado); color: var(--tinta); }
+.escenarios :focus-visible { outline-color: #fff; }
+.que { margin-top: 20px; font-size: 21px; min-height: 3.1em; max-width: 44em; }
+.nota { margin-top: 14px; font-size: 15px; opacity: .8; }
+
+.uso { background: var(--luz); }
+.uso > div { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px clamp(32px, 6vw, 96px); align-items: center; }
+.uso ol { list-style: none; padding: 0; margin-top: 32px; counter-reset: paso; }
+.uso li { counter-increment: paso; display: grid; grid-template-columns: 56px 1fr; gap: 0 20px; padding: 20px 0; }
+/* las bolillas del bolillero numeran los pasos */
+.uso li::before { content: counter(paso); grid-row: span 2; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #fff 0 46%, var(--bola) 47%); font: 700 25px/1 "Barlow Condensed", sans-serif; }
+.uso li:nth-child(1) { --bola: #d8202f; } .uso li:nth-child(2) { --bola: #2d6bff; }
+.uso li:nth-child(3) { --bola: #ffae00; } .uso li:nth-child(4) { --bola: #0f9f6e; }
+.celular { justify-self: center; width: min(100%, 340px); padding: 12px; background: #05070f; border-radius: 34px; }
+.celular img { border-radius: 24px; }
+
+.dudas { background: #fff; }
+.dudas dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(32px, 6vw, 96px); margin-top: 36px; }
+.dudas dt { font: 700 26px/1.15 "Barlow Condensed", "Arial Narrow", sans-serif; }
+.dudas dd { margin-top: 6px; max-width: 34em; }
+
+.versiones { background: var(--dorado); }
+.versiones table { width: 100%; margin-top: 32px; border-collapse: collapse; text-align: left; }
+.versiones th, .versiones td { padding: 16px 16px 16px 0; border-bottom: 2px solid var(--tinta); vertical-align: top; }
+.versiones thead th { font-weight: 600; font-size: 16px; }
+.versiones tbody th { font: 700 clamp(24px, 3vw, 34px)/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+.versiones p { margin-top: 24px; max-width: 42em; }
+
+.cierre { background: var(--rojo); color: #fff; }
+.cierre h2 { margin-bottom: 14px; }
+.cierre .acciones { margin-top: 18px; }
+.cierre :focus-visible { outline-color: #fff; }
+footer { padding: 28px max(5vw, 20px); color: var(--luz); font-size: 16px; }
+footer div { max-width: 1240px; margin: auto; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+footer a { display: inline-block; padding: 8px 0; }
+
+@media (max-width: 800px) {
+  .entrada > div, .uso > div, .dudas dl { grid-template-columns: minmax(0, 1fr); }
+  .salon img { max-height: none; aspect-ratio: 4/5; object-position: 50% 30%; }
+  .botonera { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .botonera button:first-child { grid-column: span 2; }
+  .tele { margin-inline: -8px; padding: 6px 6px 12px; }
+  .versiones th, .versiones td { padding-right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="salon">
+  <picture>
+    <source media="(max-width: 800px)" srcset="img/salon-vertical.webp" width="1080" height="1920">
+    <img src="img/salon.webp" width="2560" height="1440" fetchpriority="high" alt="Tarantán, sorteos para eventos: un salón de fiesta con mesas, gente brindando y un bolillero en la pantalla grande">
+  </picture>
+</header>
+
+<main>
+<section class="banda entrada"><div>
+  <h1>El sorteo de tu fiesta, en la pantalla grande</h1>
+  <div>
+    <p>Tarantán es una app para Android TV y Google TV. Cargás los premios y los invitados, apretás Sortear en el celular y cada ganador aparece en la tele, con música y a la vista de todo el salón.</p>
+    <div class="acciones">
+      <a class="boton" href="#escenarios">Ver los cinco escenarios</a>
+      <p class="play">Próximamente en Google Play</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="banda escenarios" id="escenarios"><div>
+  <h2>Cinco maneras de anunciar al ganador</h2>
+  <div class="tele"><img id="pantalla" src="img/ruleta.webp" width="1600" height="900" alt="Ruleta con marco de bombitas que se detiene en el apellido del ganador"></div>
+  <div class="pie-tele"></div>
+  <div class="botonera" id="botonera" role="group" aria-label="Elegir escenario">
+    <button type="button" data-e="ruleta" aria-pressed="true">Ruleta</button>
+    <button type="button" data-e="bolillero" aria-pressed="false">Bolillero</button>
+    <button type="button" data-e="aeropuerto" aria-pressed="false">Aeropuerto</button>
+    <button type="button" data-e="plano" aria-pressed="false">Plano técnico</button>
+    <button type="button" data-e="tipografia" aria-pressed="false">Tipografía</button>
+  </div>
+  <p class="que" id="que" aria-live="polite">Un disco esmaltado con marco de bombitas, como en la kermés. La lengüeta va frenando hasta quedarse en un apellido.</p>
+  <p class="nota">Son pantallas reales de la app, con nombres inventados. Podés dejar un escenario fijo o que cambie en cada premio.</p>
+</div></section>
+
+<section class="banda uso"><div>
+  <div>
+    <h2>Quien conduce tiene el sorteo en la mano</h2>
+    <ol>
+      <li><h3>Abrí Tarantán en la tele</h3><p>Se instala en la Android TV o el Google TV del salón.</p></li>
+      <li><h3>Escaneá el código con el celular</h3><p>Ponés el PIN que muestra la pantalla y el celular queda como control remoto.</p></li>
+      <li><h3>Cargá la lista</h3><p>Subís una planilla de Excel con premios y participantes, o los escribís ahí mismo.</p></li>
+      <li><h3>Apretá Sortear</h3><p>El ganador sale en la tele y vos confirmás la entrega desde el celular.</p></li>
+    </ol>
+  </div>
+  <figure class="celular"><img src="img/control.webp" width="700" height="1400" loading="lazy" alt="El control en el celular, con los botones Sortear, Confirmar entrega y Ausente"></figure>
+</div></section>
+
+<section class="banda dudas"><div>
+  <h2>Lo que pasa en una fiesta de verdad</h2>
+  <dl>
+    <div><dt>El ganador ya se fue</dt><dd>Lo marcás ausente y se sortea de nuevo el mismo premio.</dd></div>
+    <div><dt>Alguien tocó el botón equivocado</dt><dd>Deshacés la última tirada y seguís.</dd></div>
+    <div><dt>¿Puede ganar dos veces la misma persona?</dt><dd>No. Quien ya ganó sale de la lista.</dd></div>
+    <div><dt>Hay premios para un solo sector</dt><dd>Armás grupos por sucursal, sector o mesa, y cada premio se sortea solo entre su gente.</dd></div>
+    <div><dt>Al otro día preguntan quién ganó qué</dt><dd>Al final, la pantalla muestra a todos los ganadores y desde el celular bajás la lista en Excel.</dd></div>
+    <div><dt>¿Adónde van los datos de los invitados?</dt><dd>Quedan en la tele. La tele y el celular se hablan por el wifi del salón y la lista no se sube a ningún servidor.</dd></div>
+  </dl>
+</div></section>
+
+<section class="banda versiones" id="versiones"><div>
+  <h2>Gratis hasta 30 participantes</h2>
+  <table>
+    <thead><tr><th scope="col">Versión</th><th scope="col">Participantes</th><th scope="col">Cartel «Hecho con Tarantán»</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Gratis</th><td>Hasta 30</td><td>Sí</td></tr>
+      <tr><th scope="row">Mediana</th><td>Hasta 50</td><td>No</td></tr>
+      <tr><th scope="row">Completa</th><td>Sin límite</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <p>Las tres traen los cinco escenarios, los colores y logos de tu evento, y todos los premios que quieras. La Mediana y la Completa se pagan una sola vez dentro de la app y sirven para todas tus fiestas. Si pasás de la Mediana a la Completa, pagás la diferencia.</p>
+</div></section>
+
+<section class="banda cierre" id="contacto"><div>
+  <h2>¿Tenés una fiesta en camino?</h2>
+  <p>Escribinos y te contamos cómo usar Tarantán en tu evento.</p>
+  <div class="acciones">
+    <a href="mailto:edusilvaubp@gmail.com?subject=Consulta%20por%20Tarant%C3%A1n"><strong>edusilvaubp@gmail.com</strong></a>
+    <p class="play">Próximamente en Google Play</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div>
+  <span>Tarantán es una app de <a href="../">iavellaneda</a>, hecha en Argentina.</span>
+  <a href="https://edujsilva.github.io/tarantan/">Política de privacidad</a>
+</div></footer>
+
+<script>
+{
+  const E = {
+    ruleta: ["Un disco esmaltado con marco de bombitas, como en la kermés. La lengüeta va frenando hasta quedarse en un apellido.", "Ruleta con marco de bombitas que se detiene en el apellido del ganador"],
+    bolillero: ["Un bombo de alambre con bolillas que caen y chocan de verdad. Sale una, y adentro está el papelito con el nombre.", "Bolillero de alambre con el papel del ganador adelante"],
+    aeropuerto: ["Las letras del tablero caen una por una hasta formar el nombre, y sale impresa la tarjeta de embarque.", "Tablero de aeropuerto con el nombre del ganador y su tarjeta de embarque"],
+    plano: ["Engranajes dibujados en un plano azul marcan al elegido, y un sello de goma lo confirma.", "Plano técnico azul con engranajes y el nombre del ganador sellado en rojo"],
+    tipografia: ["Los apellidos pasan por un rodillo de imprenta, en letras enormes, hasta que queda uno solo.", "Apellido del ganador en letras gigantes sobre una franja negra"],
+  };
+  const pantalla = document.getElementById("pantalla"), que = document.getElementById("que");
+  const botones = [...document.querySelectorAll("#botonera button")];
+  document.getElementById("botonera").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    const [texto, alt] = E[b.dataset.e];
+    pantalla.src = `img/${b.dataset.e}.webp`;
+    pantalla.alt = alt;
+    que.textContent = texto;
+    botones.forEach((x) => x.setAttribute("aria-pressed", x === b));
+  });
+  // las otras pantallas se bajan cuando la página ya cargó, así el cambio es inmediato
+  addEventListener("load", () => Object.keys(E).forEach((k) => { new Image().src = `img/${k}.webp`; }));
+}
+</script>
+</body>
+</html>
