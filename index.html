@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iavellaneda: aplicaciones para fiestas y eventos</title>
-<meta name="description" content="Hacemos aplicaciones para fiestas y eventos. Conocé Tarantán, el sorteo en la pantalla grande.">
+<title>iavellaneda: hacemos aplicaciones</title>
+<meta name="description" content="Hacemos aplicaciones a medida para empresas y productos propios, como Tarantán.">
 <link rel="canonical" href="https://iavellaneda.com.ar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="iavellaneda">
-<meta property="og:description" content="Hacemos aplicaciones para fiestas y eventos.">
+<meta property="og:description" content="Hacemos aplicaciones, de la planta industrial a la fiesta de fin de año.">
 <meta property="og:url" content="https://iavellaneda.com.ar/">
 <meta property="og:locale" content="es_AR">
 <meta name="theme-color" content="#fff7e6">
@@ -35,10 +35,15 @@ header p { margin-top: 20px; font-size: clamp(22px, 2.6vw, 32px); line-height: 1
 .datos { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px clamp(24px, 5vw, 80px); padding-top: 28px; }
 .boton { display: inline-flex; align-items: center; min-height: 52px; margin-top: 22px; padding: 0 26px; background: var(--rojo); color: #fff; font-weight: 600; text-decoration: none; border-radius: 4px; }
 .boton:hover { background: #b51925; }
+.medida { padding-top: clamp(56px, 8vw, 112px); }
+.medida dl { margin: 28px 0 0; }
+.medida dl div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4px clamp(24px, 5vw, 80px); padding: 22px 0; border-top: 2px solid var(--tinta); }
+.medida dt { font: 700 32px/1.1 "Barlow Condensed", "Arial Narrow", sans-serif; }
+.medida dd { margin: 0; }
 footer { padding-block: clamp(56px, 8vw, 112px) 40px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: baseline; justify-content: space-between; }
 footer a { display: inline-block; padding: 8px 0; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 700px) {
-  .datos { grid-template-columns: minmax(0, 1fr); }
+  .datos, .medida dl div { grid-template-columns: minmax(0, 1fr); }
   .foto { margin-inline: -20px; }
   .foto img { aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; }
 }
@@ -47,7 +52,7 @@ footer a { display: inline-block; padding: 8px 0; font-weight: 600; overflow-wra
 <body>
 <header>
   <h1>iavellaneda</h1>
-  <p>Hacemos aplicaciones para fiestas y eventos.</p>
+  <p>Hacemos aplicaciones, de la planta industrial a la fiesta de fin de año.</p>
 </header>
 
 <main>
@@ -64,6 +69,15 @@ footer a { display: inline-block; padding: 8px 0; font-weight: 600; overflow-wra
     </div>
   </div>
 </article>
+
+<section class="medida">
+  <h2>A medida para empresas</h2>
+  <dl>
+    <div><dt>Gestión</dt><dd>Compras, stock, obras, facturación y contabilidad en un solo sistema.</dd></div>
+    <div><dt>Producción</dt><dd>Pedidos y trazabilidad: cada pieza se sigue desde las tablets de la planta, y el cliente consulta su pedido en un portal.</dd></div>
+    <div><dt>Contratistas</dt><dd>Un portal donde cada contratista carga su documentación, cada área la valida y los vencimientos se avisan por correo.</dd></div>
+  </dl>
+</section>
 </main>
 
 <footer>
